@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shopify Break-Even ROAS &amp; True Profit Calculator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f6f8f7;
+      color: #1f2328;
+    }
+    input[type="range"] {
+      accent-color: #0f5132;
+    }
+    .bar-seg {
+      transition: width 220ms ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Header -->
+  <header class="bg-[#0F5132] text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 text-emerald-100 px-3 py-1 rounded-full">
+            Free Tool &bull; No Signup Required
+          </span>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight">
+            Shopify Break-Even ROAS &amp; True Profit Calculator
+          </h1>
+          <p class="mt-1.5 text-sm sm:text-base text-emerald-100/90 max-w-2xl">
+            Stop scaling Meta ads that quietly lose money. Calculate your real contribution margin, break-even ROAS, and attribution reality check in 10 seconds.
+          </p>
+        </div>
+        <a
+          href="https://jameswang.gumroad.com/l/pshouv"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-white text-[#0F5132] hover:bg-emerald-50 font-semibold text-sm px-4 py-2.5 rounded-lg shadow-sm transition shrink-0"
+        >
+          <span>Full Excel/Sheets System ($19)</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Presets Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 mr-1">Quick Presets:</span>
+        <button type="button" data-preset="impulse" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0F5132] hover:text-[#0F5132] transition">
+          $39 Impulse Item
+        </button>
+        <button type="button" data-preset="standard" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-full bg-emerald-50 border border-[#0F5132] text-[#0F5132] transition">
+          $60 Standard DTC
+        </button>
+        <button type="button" data-preset="highticket" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0F5132] hover:text-[#0F5132] transition">
+          $120 High-Ticket
+        </button>
+      </div>
+      <button type="button" id="resetBtn" class="text-xs font-medium text-slate-500 hover:text-slate-800 underline underline-offset-2">
+        Reset defaults
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Inputs -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#0F5132]"></span>
+          1. Order Unit Economics
+        </h2>
+        <p class="text-xs text-slate-500 mt-1 mb-4">Enter costs for a single average order (AOV).</p>
+
+        <div class="space-y-4">
+          <div>
+            <label for="price" class="block text-xs font-semibold text-slate-700 mb-1">Selling Price / AOV ($)</label>
+            <input id="price" type="number" min="1" step="0.5" value="60" class="w-full rounded-lg border border-slate-300 bg-sky-50/50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F5132]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="cogs" class="block text-xs font-semibold text-slate-700 mb-1">Product COGS ($)</label>
+              <input id="cogs" type="number" min="0" step="0.5" value="15" class="w-full rounded-lg border border-slate-300 bg-sky-50/50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F5132]" />
+            </div>
+            <div>
+              <label for="shipping" class="block text-xs font-semibold text-slate-700 mb-1">Shipping + 3PL ($)</label>
+              <input id="shipping" type="number" min="0" step="0.25" value="8" class="w-full rounded-lg border border-slate-300 bg-sky-50/50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F5132]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="feePct" class="block text-xs font-semibold text-slate-700 mb-1">Payment Fee (%)</label>
+              <input id="feePct" type="number" min="0" max="20" step="0.1" value="2.9" class="w-full rounded-lg border border-slate-300 bg-sky-50/50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F5132]" />
+            </div>
+            <div>
+              <label for="feeFixed" class="block text-xs font-semibold text-slate-700 mb-1">Fixed Fee ($)</label>
+              <input id="feeFixed" type="number" min="0" step="0.05" value="0.30" class="w-full rounded-lg border border-slate-300 bg-sky-50/50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F5132]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="returnRate" class="block text-xs font-semibold text-slate-700 mb-1">Refund / Return Rate (%)</label>
+              <input id="returnRate" type="number" min="0" max="50" step="0.5" value="5" class="w-full rounded-lg border border-slate-300 bg-sky-50/50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F5132]" />
+            </div>
+            <div>
+              <label for="targetMargin" class="block text-xs font-semibold text-slate-700 mb-1">Target Net Profit (%)</label>
+              <input id="targetMargin" type="number" min="0" max="60" step="1" value="15" class="w-full rounded-lg border border-slate-300 bg-sky-50/50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F5132]" />
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-5 border-slate-200" />
+
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          2. Meta Ads Attribution Reality Check
+        </h2>
+        <p class="text-xs text-slate-500 mt-1 mb-4">Meta's 7-day click window often over-reports ROAS by 20%&ndash;40% vs. actual Shopify cash.</p>
+
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <label for="metaRoas">Meta Dashboard Reported ROAS</label>
+              <span id="metaRoasVal" class="text-[#0F5132]">2.50x</span>
+            </div>
+            <input id="metaRoas" type="range" min="1.0" max="6.0" step="0.1" value="2.5" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <label for="haircut">Attribution Haircut (%)</label>
+              <span id="haircutVal" class="text-amber-700">25%</span>
+            </div>
+            <input id="haircut" type="range" min="0" max="50" step="5" value="25" class="w-full" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Results & CTA -->
+      <section class="lg:col-span-7 space-y-5">
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Contribution ($)</div>
+            <div id="kpiContribDollar" class="mt-1 text-2xl font-bold text-slate-900">$31.96</div>
+            <div id="kpiContribPct" class="text-xs font-medium text-emerald-700 mt-0.5">53.3% margin</div>
+          </div>
+
+          <div class="bg-[#0F5132] text-white rounded-xl p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-emerald-200">Break-Even ROAS</div>
+            <div id="kpiBeRoas" class="mt-1 text-2xl font-bold">1.88x</div>
+            <div class="text-xs text-emerald-100/90 mt-0.5">Floor to not lose $</div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Target ROAS</div>
+            <div id="kpiTargetRoas" class="mt-1 text-2xl font-bold text-[#0F5132]">2.61x</div>
+            <div id="kpiTargetNote" class="text-xs text-slate-500 mt-0.5">Keeps 15% net</div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Max Allowable CPA</div>
+            <div id="kpiMaxCpa" class="mt-1 text-2xl font-bold text-slate-900">$31.96</div>
+            <div class="text-xs text-slate-500 mt-0.5">Break-even ad cost</div>
+          </div>
+        </div>
+
+        <!-- Attribution Verdict Card -->
+        <div id="verdictCard" class="rounded-2xl border p-5 transition bg-emerald-50 border-emerald-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="verdictBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-700 text-white">
+              REALITY CHECK
+            </span>
+            <span class="text-xs font-semibold text-slate-600">
+              Real Shopify ROAS: <strong id="realRoasText" class="text-slate-900">1.88x</strong>
+            </span>
+          </div>
+          <h3 id="verdictTitle" class="mt-2.5 text-base sm:text-lg font-bold text-slate-900">
+            At 2.50x Meta ROAS (25% haircut), you are barely breaking even.
+          </h3>
+          <p id="verdictDesc" class="mt-1 text-sm text-slate-700">
+            Estimated real ad cost per order is <strong id="estAdCost">$32.00</strong> vs. your <strong id="estContrib">$31.96</strong> contribution &mdash; leaving <strong id="estNetPerOrder">-$0.04</strong> net cash per order.
+          </p>
+        </div>
+
+        <!-- Visual Order Breakdown Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Where Every Dollar of Your Order Goes</h3>
+            <span id="totalOrderLabel" class="text-xs font-semibold text-slate-500">Based on $60.00 order</span>
+          </div>
+
+          <div class="w-full h-5 rounded-full overflow-hidden flex bg-slate-100">
+            <div id="barCogs" class="bar-seg bg-slate-700 h-full" style="width: 25%"></div>
+            <div id="barShip" class="bar-seg bg-slate-400 h-full" style="width: 13.3%"></div>
+            <div id="barFees" class="bar-seg bg-amber-500 h-full" style="width: 8.4%"></div>
+            <div id="barContrib" class="bar-seg bg-[#198754] h-full" style="width: 53.3%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-sm bg-slate-700 shrink-0"></span>
+              <div>
+                <div class="text-slate-500">COGS</div>
+                <div id="legCogs" class="font-bold text-slate-900">$15.00 (25.0%)</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-sm bg-slate-400 shrink-0"></span>
+              <div>
+                <div class="text-slate-500">Shipping/3PL</div>
+                <div id="legShip" class="font-bold text-slate-900">$8.00 (13.3%)</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span>
+              <div>
+                <div class="text-slate-500">Fees + Returns</div>
+                <div id="legFees" class="font-bold text-slate-900">$5.04 (8.4%)</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-sm bg-[#198754] shrink-0"></span>
+              <div>
+                <div class="text-slate-500">Contribution</div>
+                <div id="legContrib" class="font-bold text-[#0F5132]">$31.96 (53.3%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- High-Converting Gumroad Upgrade Banner -->
+        <div class="bg-gradient-to-br from-[#0F5132] to-[#146c43] text-white rounded-2xl p-6 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">
+                $19 Launch Price (Normally $29)
+              </span>
+              <h3 class="mt-2.5 text-lg sm:text-xl font-bold">
+                Selling multiple SKUs? Track your entire store in 3 mins/week.
+              </h3>
+              <ul class="mt-2.5 space-y-1 text-xs sm:text-sm text-emerald-100">
+                <li>&check; Unlimited SKU Break-Even &amp; Target ROAS Engine</li>
+                <li>&check; Weekly Blended MER &amp; True Cash Profit Tracker</li>
+                <li>&check; Works in Excel &amp; Google Sheets &mdash; Zero Subscriptions</li>
+              </ul>
+            </div>
+            <div class="shrink-0 flex flex-col items-stretch sm:items-end gap-2">
+              <a
+                href="https://jameswang.gumroad.com/l/pshouv"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-white text-[#0F5132] hover:bg-emerald-50 font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition whitespace-nowrap"
+              >
+                <span>Get the Full System ($19)</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <span class="text-[11px] text-emerald-200 text-center sm:text-right">One-time payment &bull; Instant download</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500">
+    100% browser-based calculator &mdash; your numbers never leave your device.
+  </footer>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        impulse: { price: 39, cogs: 9.5, shipping: 6.5, feePct: 2.9, feeFixed: 0.30, returnRate: 4, targetMargin: 15, metaRoas: 2.4, haircut: 25 },
+        standard: { price: 60, cogs: 15, shipping: 8, feePct: 2.9, feeFixed: 0.30, returnRate: 5, targetMargin: 15, metaRoas: 2.5, haircut: 25 },
+        highticket: { price: 120, cogs: 32, shipping: 12, feePct: 2.9, feeFixed: 0.30, returnRate: 6, targetMargin: 20, metaRoas: 2.6, haircut: 25 }
+      };
+
+      const els = {
+        price: document.getElementById('price'),
+        cogs: document.getElementById('cogs'),
+        shipping: document.getElementById('shipping'),
+        feePct: document.getElementById('feePct'),
+        feeFixed: document.getElementById('feeFixed'),
+        returnRate: document.getElementById('returnRate'),
+        targetMargin: document.getElementById('targetMargin'),
+        metaRoas: document.getElementById('metaRoas'),
+        haircut: document.getElementById('haircut'),
+        metaRoasVal: document.getElementById('metaRoasVal'),
+        haircutVal: document.getElementById('haircutVal'),
+        kpiContribDollar: document.getElementById('kpiContribDollar'),
+        kpiContribPct: document.getElementById('kpiContribPct'),
+        kpiBeRoas: document.getElementById('kpiBeRoas'),
+        kpiTargetRoas: document.getElementById('kpiTargetRoas'),
+        kpiTargetNote: document.getElementById('kpiTargetNote'),
+        kpiMaxCpa: document.getElementById('kpiMaxCpa'),
+        verdictCard: document.getElementById('verdictCard'),
+        verdictBadge: document.getElementById('verdictBadge'),
+        realRoasText: document.getElementById('realRoasText'),
+        verdictTitle: document.getElementById('verdictTitle'),
+        verdictDesc: document.getElementById('verdictDesc'),
+        totalOrderLabel: document.getElementById('totalOrderLabel'),
+        barCogs: document.getElementById('barCogs'),
+        barShip: document.getElementById('barShip'),
+        barFees: document.getElementById('barFees'),
+        barContrib: document.getElementById('barContrib'),
+        legCogs: document.getElementById('legCogs'),
+        legShip: document.getElementById('legShip'),
+        legFees: document.getElementById('legFees'),
+        legContrib: document.getElementById('legContrib'),
+        resetBtn: document.getElementById('resetBtn')
+      };
+
+      function num(el, fallback) {
+        const v = parseFloat(el.value);
+        return Number.isFinite(v) && v >= 0 ? v : fallback;
+      }
+
+      function fmtMoney(val) {
+        const sign = val < 0 ? '-' : '';
+        return sign + '$' + Math.abs(val).toFixed(2);
+      }
+
+      function update() {
+        const price = Math.max(0.01, num(els.price, 60));
+        const cogs = num(els.cogs, 0);
+        const shipping = num(els.shipping, 0);
+        const feePct = num(els.feePct, 0) / 100;
+        const feeFixed = num(els.feeFixed, 0);
+        const returnRate = num(els.returnRate, 0) / 100;
+        const targetMargin = num(els.targetMargin, 0) / 100;
+        const metaRoas = Math.max(0.1, num(els.metaRoas, 2.5));
+        const haircut = num(els.haircut, 25) / 100;
+
+        els.metaRoasVal.textContent = metaRoas.toFixed(2) + 'x';
+        els.haircutVal.textContent = Math.round(haircut * 100) + '%';
+
+        const paymentFees = price * feePct + feeFixed;
+        const returnCost = price * returnRate;
+        const totalFeesAndReturns = paymentFees + returnCost;
+        const contrib = price - cogs - shipping - totalFeesAndReturns;
+        const contribPct = contrib / price;
+
+        els.kpiContribDollar.textContent = fmtMoney(contrib);
+        els.kpiContribPct.textContent = (contribPct * 100).toFixed(1) + '% margin';
+        els.kpiContribPct.className = 'text-xs font-medium mt-0.5 ' + (contrib > 0 ? 'text-emerald-700' : 'text-red-600');
+
+        const beRoas = contrib > 0 ? 1 / contribPct : null;
+        els.kpiBeRoas.textContent = beRoas ? beRoas.toFixed(2) + 'x' : 'N/A';
+
+        const netBufferDenom = contribPct - targetMargin;
+        const targetRoas = netBufferDenom > 0 ? 1 / netBufferDenom : null;
+        els.kpiTargetRoas.textContent = targetRoas ? targetRoas.toFixed(2) + 'x' : 'Too Low';
+        els.kpiTargetNote.textContent = targetRoas ? 'Keeps ' + Math.round(targetMargin * 100) + '% net' : 'Raise price or cut costs';
+
+        els.kpiMaxCpa.textContent = contrib > 0 ? fmtMoney(contrib) : '$0.00';
+
+        // Attribution reality check
+        const realRoas = metaRoas * (1 - haircut);
+        const estAdCost = realRoas > 0 ? price / realRoas : price;
+        const netPerOrder = contrib - estAdCost;
+        els.realRoasText.textContent = realRoas.toFixed(2) + 'x';
+
+        if (contrib <= 0) {
+          els.verdictCard.className = 'rounded-2xl border p-5 transition bg-red-50 border-red-200';
+          els.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white';
+          els.verdictBadge.textContent = 'NEGATIVE MARGIN';
+          els.verdictTitle.textContent = 'You lose money on every order even before running ads.';
+          els.verdictDesc.innerHTML = 'Your variable costs exceed your selling price by <strong>' + fmtMoney(Math.abs(contrib)) + '</strong>. Raise your price or reduce COGS/shipping first.';
+        } else if (netPerOrder < 0) {
+          els.verdictCard.className = 'rounded-2xl border p-5 transition bg-red-50 border-red-200';
+          els.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white';
+          els.verdictBadge.textContent = 'DANGER: LOSING CASH';
+          els.verdictTitle.textContent = 'A ' + metaRoas.toFixed(2) + 'x Meta ROAS (' + Math.round(haircut * 100) + '% haircut) is quietly losing money.';
+          els.verdictDesc.innerHTML = 'Your real Shopify ROAS is <strong>' + realRoas.toFixed(2) + 'x</strong> (ad cost ' + fmtMoney(estAdCost) + '/order vs. ' + fmtMoney(contrib) + ' contribution), losing <strong>' + fmtMoney(Math.abs(netPerOrder)) + '</strong> per order.';
+        } else if (targetRoas && realRoas < targetRoas) {
+          els.verdictCard.className = 'rounded-2xl border p-5 transition bg-amber-50 border-amber-200';
+          els.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white';
+          els.verdictBadge.textContent = 'SLIM PROFIT — BELOW TARGET';
+          els.verdictTitle.textContent = 'Profitable, but below your ' + Math.round(targetMargin * 100) + '% net margin goal.';
+          els.verdictDesc.innerHTML = 'Real Shopify ROAS is <strong>' + realRoas.toFixed(2) + 'x</strong> (ad cost ' + fmtMoney(estAdCost) + '/order), keeping <strong>' + fmtMoney(netPerOrder) + '</strong> (' + ((netPerOrder / price) * 100).toFixed(1) + '%) net profit per order.';
+        } else {
+          els.verdictCard.className = 'rounded-2xl border p-5 transition bg-emerald-50 border-emerald-200';
+          els.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0F5132] text-white';
+          els.verdictBadge.textContent = 'PROFITABLE & SCALABLE';
+          els.verdictTitle.textContent = 'Healthy unit economics — safe to scale carefully.';
+          els.verdictDesc.innerHTML = 'Even after a ' + Math.round(haircut * 100) + '% attribution haircut, real ROAS is <strong>' + realRoas.toFixed(2) + 'x</strong>, keeping <strong>' + fmtMoney(netPerOrder) + '</strong> (' + ((netPerOrder / price) * 100).toFixed(1) + '%) net profit per order.';
+        }
+
+        // Breakdown bar (clamp segments safely to 0-100%)
+        els.totalOrderLabel.textContent = 'Based on ' + fmtMoney(price) + ' order';
+        const cogsW = Math.min(100, Math.max(0, (cogs / price) * 100));
+        const shipW = Math.min(100 - cogsW, Math.max(0, (shipping / price) * 100));
+        const feesW = Math.min(100 - cogsW - shipW, Math.max(0, (totalFeesAndReturns / price) * 100));
+        const contribW = Math.max(0, 100 - cogsW - shipW - feesW);
+
+        els.barCogs.style.width = cogsW.toFixed(1) + '%';
+        els.barShip.style.width = shipW.toFixed(1) + '%';
+        els.barFees.style.width = feesW.toFixed(1) + '%';
+        els.barContrib.style.width = contribW.toFixed(1) + '%';
+
+        els.legCogs.textContent = fmtMoney(cogs) + ' (' + ((cogs / price) * 100).toFixed(1) + '%)';
+        els.legShip.textContent = fmtMoney(shipping) + ' (' + ((shipping / price) * 100).toFixed(1) + '%)';
+        els.legFees.textContent = fmtMoney(totalFeesAndReturns) + ' (' + ((totalFeesAndReturns / price) * 100).toFixed(1) + '%)';
+        els.legContrib.textContent = fmtMoney(contrib) + ' (' + (contribPct * 100).toFixed(1) + '%)';
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        els.price.value = p.price;
+        els.cogs.value = p.cogs;
+        els.shipping.value = p.shipping;
+        els.feePct.value = p.feePct;
+        els.feeFixed.value = p.feeFixed;
+        els.returnRate.value = p.returnRate;
+        els.targetMargin.value = p.targetMargin;
+        els.metaRoas.value = p.metaRoas;
+        els.haircut.value = p.haircut;
+
+        document.querySelectorAll('.preset-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-preset') === key;
+          btn.className = active
+            ? 'preset-btn text-xs font-medium px-3 py-1.5 rounded-full bg-emerald-50 border border-[#0F5132] text-[#0F5132] transition'
+            : 'preset-btn text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0F5132] hover:text-[#0F5132] transition';
+        });
+        update();
+      }
+
+      ['price', 'cogs', 'shipping', 'feePct', 'feeFixed', 'returnRate', 'targetMargin', 'metaRoas', 'haircut'].forEach(function (id) {
+        els[id].addEventListener('input', update);
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyPreset(btn.getAttribute('data-preset'));
+        });
+      });
+
+      els.resetBtn.addEventListener('click', function () {
+        applyPreset('standard');
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
